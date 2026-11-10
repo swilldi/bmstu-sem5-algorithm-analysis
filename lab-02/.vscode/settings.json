@@ -5,14 +5,15 @@
   "latex-workshop.latex.recipes": [
     { "name": "latexmk", "tools": ["latexmk"] }
   ],
-  "latex-workshop.latex.search.rootFiles.include": ["**/report/report.tex"],
-  "latex-workshop.latex.outDir": "%DIR%",
+  "latex-workshop.latex.search.rootFiles.include": ["report/src/report.tex"],
+  "latex-workshop.latex.rootFile.doNotPrompt": true,
+  "latex-workshop.latex.outDir": "%DIR%/..",
   "latex-workshop.latex.autoBuild.run": "onSave",
   "latex-workshop.view.pdf.viewer": "tab",
-  "latex-workshop.latex.rootFile.doNotPrompt": true,
   "files.exclude": {
     "**/.build": true,
-    "**/.latexmkrc": true
+    "**/.DS_Store": true,
+    "report/src/.latexmkrc": true
   },
   "[latex]": { "editor.wordWrap": "on" }
 }

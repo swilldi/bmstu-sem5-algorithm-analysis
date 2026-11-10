@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:lab-01}",
+            "name": "Debug lab_01",
+            "target": "lab_01",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug lab_01"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:lab-01}",
+            "name": "Release lab_01",
+            "target": "lab_01",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release lab_01"
+        }
+    ]
+}
