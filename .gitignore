@@ -3,6 +3,9 @@
 **/.build
 *.pdf
 !**/report/**/*.pdf
+.swiftpm
+.DS_Store
+
 
 ## Core latex/pdflatex auxiliary files:
 *.aux

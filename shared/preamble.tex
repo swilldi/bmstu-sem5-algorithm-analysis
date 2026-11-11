@@ -99,6 +99,11 @@
 \makeatletter
 \renewcommand{\tagform@}[1]{%
     \maketag@@@{\kern1mm(\ignorespaces#1\unskip\@@italiccorr)\kern1mm}}
+<<<<<<< HEAD
+=======
+% ссылка на формулу в тексте без отступов номера формулы
+\renewcommand{\eqref}[1]{\textup{(\ref{#1})}}
+>>>>>>> lab-03
 \renewcommand{\@biblabel}[1]{#1.}
 \renewenvironment{thebibliography}[1]
     {\section*{\refname}%
