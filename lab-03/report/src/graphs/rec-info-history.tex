@@ -1,0 +1,64 @@
+\begin{tikzpicture}[x=22mm,y=-11mm]
+% строки --- операторы функций F (сверху) и S (снизу), столбцы --- вызовы
+\foreach \op/\r in {2/0,3/1,4/2,6/3,7/4,8/5,10/6,11/7,
+                    13/8.5,14/9.5,16/10.5,17/11.5,18/12.5,19/13.5}
+    \node[oplbl] at (-0.5,\r) {(\op)};
+\foreach \call [count=\c from 0] in {{F(1,1)},{S(1,1,0)},{F(0,1)},{S(1,1,1)},{F(0,0)},{S(1,1,2)}}
+    \node[collbl] at (\c,-1) {$\call$};
+\draw[dashed,gray] (-0.85,7.75) -- (5.3,7.75);
+\node[hv] (e0) at (0,0) {2};
+\node[hv] (e1) at (0,4) {7};
+\node[hv] (e2) at (0,6) {10};
+\node[hv] (e3) at (1,8.5) {13};
+\node[hv] (e4) at (1,10.5) {16};
+\node[hv] (e5) at (2,0) {2};
+\node[hv] (e6) at (2,1) {3};
+\node[hv] (e7) at (2,3) {6};
+\node[hv] (e8) at (2,7) {11};
+\node[hv] (e9) at (1,11.5) {17};
+\node[hv] (e10) at (3,8.5) {13};
+\node[hv] (e11) at (3,10.5) {16};
+\node[hv] (e12) at (4,0) {2};
+\node[hv] (e13) at (4,1) {3};
+\node[hv] (e14) at (4,2) {4};
+\node[hv] (e15) at (4,7) {11};
+\node[hv] (e16) at (3,11.5) {17};
+\node[hv] (e17) at (5,8.5) {13};
+\node[hv] (e18) at (5,9.5) {14};
+\node[hv] (e19) at (5,13.5) {19};
+\node[hv] (e20) at (3,12.5) {18};
+\node[hv] (e21) at (3,13.5) {19};
+\node[hv] (e22) at (1,12.5) {18};
+\node[hv] (e23) at (1,13.5) {19};
+\node[hv] (e24) at (0,7) {11};
+% аргументы вызовов
+\draw (e2.east) -- (0.5,6) -- (0.5,11.5);
+\node[junction] at (0.5,8.5) {};
+\node[junction] at (0.5,10.5) {};
+\draw[flow] (0.5,8.5) -- (e3.west);
+\draw[flow] (0.5,10.5) -- (e4.west);
+\draw[flow] (0.5,11.5) -- (e9.west);
+\draw (e4.east) -- (1.5,10.5) -- (1.5,0);
+\node[junction] at (1.5,1) {};
+\draw[flow] (1.5,0) -- (e5.west);
+\draw[flow] (1.5,1) -- (e6.west);
+\draw[flow] (e9) -- (e10);
+\draw[flow] (e9) -- (e11);
+\draw[flow] (e9) -- (e16);
+\draw (e11.east) -- (3.5,10.5) -- (3.5,0);
+\node[junction] at (3.5,1) {};
+\draw[flow] (3.5,0) -- (e12.west);
+\draw[flow] (3.5,1) -- (e13.west);
+\draw[flow] (e16) -- (e17);
+% результаты
+\draw[flow] (e7) -- (e8);
+\draw[flow] (e8.south) |- (e22.20);
+\draw[flow] (e14) -- (e15);
+\draw[flow] (e15.south) |- (e20.20);
+\draw[flow] (e18) -- (e19);
+\draw[flow] (e19) -- (e20);
+\draw[flow] (e20) -- (e21);
+\draw[flow] (e21) -- (e22);
+\draw[flow] (e22) -- (e23);
+\draw[flow] (e23.west) -| (e24.south);
+\end{tikzpicture}

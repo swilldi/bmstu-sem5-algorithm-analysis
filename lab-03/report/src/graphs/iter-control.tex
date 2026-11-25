@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm,y=1.3cm]
+\node[gv] (n2) at (0,0) {2};
+\node[gv] (n3) at (0,-1.5) {3};
+\node[gv] (n4) at (0,-3) {4};
+\node[gv] (n5) at (0,-4.5) {5};
+\node[gv] (n6) at (0,-6) {6};
+\node[gv] (n7) at (0,-7.5) {7};
+\node[gv] (n8) at (4,-3) {8};
+\draw[flow] (0,1.2) -- (n2);
+\draw[flow] (n2) -- (n3);
+\draw[flow] (n3) -- (n4);
+\draw[flow] (n4) -- node[lbl,right] {$i \le k$} (n5);
+\draw[flow] (n4) -- node[lbl,above] {$i > k$} (n8);
+\draw[flow] (n5) -- node[lbl,right] {$j \le s$} (n6);
+\draw[flow] (n6) -- node[lbl,right] {$c \le \min(9,j)$} (n7);
+% переход к следующей итерации объемлющего цикла
+\draw[flow] (n7.west) -- (-1,-7.5) |- (n6.west);
+\draw[flow] (n6.east) -- (2.6,-6) |- node[lbl,pos=0.25,right] {$c > \min(9,j)$} (n5.east);
+\draw[flow] (n5.west) -- (-1,-4.5) |- node[lbl,pos=0.25,left] {$j > s$} (n4.west);
+\end{tikzpicture}

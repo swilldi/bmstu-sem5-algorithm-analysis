@@ -1,0 +1,41 @@
+\begin{tikzpicture}[x=1cm,y=1.1cm]
+% функция F: ветвление по условиям, все ветви сходятся в операторе 11
+\node[gv] (n2) at (0,0) {2};
+\node[gv] (n3) at (-1.6,-1.5) {3};
+\node[gv] (n7) at (1.6,-1.5) {7};
+\node[gv] (n4) at (-2.4,-3) {4};
+\node[gv] (n6) at (-0.8,-3) {6};
+\node[gv] (n8) at (0.8,-3) {8};
+\node[gv] (n10) at (2.4,-3) {10};
+\node[gv] (n11) at (0,-4.5) {11};
+% функция S: операторы в порядке строк листинга
+\node[gv] (n13) at (6.5,0) {13};
+\node[gv] (n14) at (8.6,-1.5) {14};
+\node[gv] (n16) at (6.5,-1.5) {16};
+\node[gv] (n17) at (6.5,-3) {17};
+\node[gv] (n18) at (6.5,-4.5) {18};
+\node[gv] (n19) at (6.5,-6) {19};
+\draw[flow] (-1.3,0) -- (n2);
+% передача управления внутри функций
+\draw[flow] (n2) -- node[lbl,above left] {$i = 0$} (n3);
+\draw[flow] (n2) -- node[lbl,above right] {$i \ne 0$} (n7);
+\draw[flow] (n3) -- node[lbl,left] {$j = 0$} (n4);
+\draw[flow] (n3) -- node[lbl,right] {$j \ne 0$} (n6);
+\draw[flow] (n7) -- node[lbl,left] {$j = 0$} (n8);
+\draw[flow] (n7) -- node[lbl,right] {$j \ne 0$} (n10);
+\draw[flow] (n4) -- (n11);
+\draw[flow] (n6) -- (n11);
+\draw[flow] (n8) -- (n11);
+\draw[flow] (n13.east) -| node[lbl,right,pos=0.75] {$c > \min(9,j)$} (n14.north);
+\draw[flow] (n13) -- node[lbl,left] {иначе} (n16);
+\draw[flow] (n14.south) |- (n19.east);
+\draw[flow] (n18) -- (n19);
+% вызовы функций
+\draw[flow] (n10.east) -- (4,-3) |- (n13.west);
+\draw[flow] (n16.west) -- (5,-1.5) -- (5,1) -| (n2.north);
+\draw[flow] (n17.east) -- (7.6,-3) |- (n13.-40);
+% возврат управления
+\draw[ret] (n11.east) -- (5.6,-4.5) |- (n17.west);
+\draw[ret] (n19.30) -- (7.4,-5.78) |- (n18.-30);
+\draw[ret] (n19.south) -- (6.5,-6.8) -| (n11.south);
+\end{tikzpicture}

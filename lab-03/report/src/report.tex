@@ -1,7 +1,40 @@
-\input{../../shared/preamble.tex}
+\input{preamble.tex}
 
 % Настройки ЛР № 3 (не входят в общую преамбулу)
 \usepackage{multirow}
+
+% ---- Строгое соответствие ГОСТ 7.32-2017 (как в ЛР № 2) ----
+% п. 6.8.1: выше и ниже каждой формулы не менее одной свободной строки
+\makeatletter
+\newcommand{\gostdisplayskips}{%
+    \setlength{\abovedisplayskip}{\baselineskip}%
+    \setlength{\abovedisplayshortskip}{\baselineskip}%
+    \setlength{\belowdisplayskip}{\baselineskip}%
+    \setlength{\belowdisplayshortskip}{\baselineskip}}
+\g@addto@macro\normalsize{\gostdisplayskips}
+\AtBeginDocument{\gostdisplayskips}
+\makeatother
+% п. 6.8.2: пояснение начинается со слова «где» с абзаца
+\newcommand{\where}{\par\noindent\hspace*{1.25cm}где}
+% п. 6.5.7, 6.6.3: «Рисунок 1 — Наименование»; многострочное наименование —
+% через один межстрочный интервал
+\DeclareCaptionLabelSeparator{gostdash}{~---~}
+\captionsetup{labelsep=gostdash,font=singlespacing}
+% п. 6.13: записи содержания выровнены влево, номер страницы соединён
+% с наименованием отточием, полужирный шрифт не используется
+\makeatletter
+\renewcommand*\l@section{%
+    \addpenalty\@secpenalty\addvspace{0.25em}%
+    \@dottedtocline{1}{0pt}{1.5em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.3em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{3.8em}{3.2em}}
+\makeatother
+% Заголовок пункта (третий уровень) оформлен так же, как заголовок подраздела
+\titleformat{\subsubsection}[hang]
+    {\normalfont\normalsize\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000}
+    {\hspace*{1.25cm}\thesubsubsection}{\fontdimen2\font}{}
+\titlespacing*{\subsubsection}{0pt}
+    {3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
 % Графовая модель или схема: рисунок TikZ, уменьшается, только если он
 % шире текстового поля или выше 0,85 высоты страницы.
 % строки таблицы из файла без лишней пустой строки в конце
@@ -24,11 +57,13 @@
 \graphicspath{{image/}}
 \tikzset{
     gv/.style={circle,draw,minimum size=9mm,inner sep=0pt,font=\normalsize},
-    hist/.style={draw,rounded corners=1.5mm,align=center,
-        minimum width=22mm,minimum height=10mm,inner sep=1pt,font=\small},
+    % вершина истории: срабатывание оператора
+    hv/.style={circle,draw,minimum size=7mm,inner sep=0pt,font=\small},
+    % подпись строки истории (номер оператора) и столбца (итерация, вызов)
+    oplbl/.style={font=\small,anchor=east},
+    collbl/.style={font=\footnotesize,align=center},
     ret/.style={flow,dashed},
-    lbl/.style={font=\small,inner sep=1pt},
-    histnarrow/.style={hist,minimum width=17mm},
+    lbl/.style={font=\small,inner sep=3pt},
     junction/.style={circle,fill,inner sep=0pt,minimum size=1.5mm},
     % предопределённый процесс: дополнительные вертикальные линии у боковых сторон
     predefined/.style={process,path picture={

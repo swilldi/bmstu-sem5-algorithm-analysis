@@ -13,9 +13,8 @@
 \draw[flow] (n5) -- (n6);
 \draw[flow] (n6) -- (n7);
 \draw[flow] (n7) -- (n8);
-\draw[flow] (n4) to[out=200,in=160,looseness=6] (n4);
-\draw[flow] (n5) to[out=200,in=160,looseness=6] (n5);
-\draw[flow] (n6) to[out=200,in=160,looseness=6] (n6);
-\draw[flow] (n7) to[out=20,in=-20,looseness=6] (n7);
+% петли: новое значение вычисляется по предыдущему
+\foreach \n in {n4,n5,n6}
+    \draw[flow] (\n.200) -- ++(-0.6,0) |- (\n.160);
+\draw[flow] (n7.-20) -- ++(0.6,0) |- (n7.20);
 \end{tikzpicture}
-

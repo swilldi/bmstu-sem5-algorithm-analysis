@@ -19,7 +19,7 @@ let package = Package(
         .testTarget(
             name: "MatrixMultiplyTests",
             dependencies: ["MatrixMultiply"],
-            path: "test",
+            path: "code/Tests",
             exclude: ["data"]
         )
     ],

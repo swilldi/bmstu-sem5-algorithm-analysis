@@ -1,0 +1,47 @@
+\begin{tikzpicture}[x=1cm,y=1.1cm]
+% вершины расположены так же, как в графе управления
+\node[gv] (n2) at (0,0) {2};
+\node[gv] (n3) at (-1.6,-1.5) {3};
+\node[gv] (n7) at (1.6,-1.5) {7};
+\node[gv] (n4) at (-2.4,-3) {4};
+\node[gv] (n6) at (-0.8,-3) {6};
+\node[gv] (n8) at (0.8,-3) {8};
+\node[gv] (n10) at (2.4,-3) {10};
+\node[gv] (n11) at (0,-4.5) {11};
+\node[gv] (n13) at (6.5,0) {13};
+\node[gv] (n14) at (8.6,-1.5) {14};
+\node[gv] (n16) at (6.5,-1.5) {16};
+\node[gv] (n17) at (6.5,-3) {17};
+\node[gv] (n18) at (6.5,-4.5) {18};
+\node[gv] (n19) at (6.5,-6) {19};
+% аргументы вызова F (дуги 16-2, 16-3, 16-7, 16-10)
+\draw (n16.160) -- (5,-1.35) -- (5,1) -- (-1.6,1);
+\foreach \x in {0,1.6,2.4}
+    \node[junction] at (\x,1) {};
+\draw[flow] (-1.6,1) -- (n3.north);
+\draw[flow] (0,1) -- (n2.north);
+\draw[flow] (1.6,1) -- (n7.north);
+\draw[flow] (2.4,1) -- (n10.north);
+% аргументы вызова S из F (дуги 10-13, 10-16, 10-17)
+\draw[flow] (n10.east) -- (n17.west);
+\draw (4,-3) -- (4,0);
+\node[junction] at (4,-3) {};
+\node[junction] at (4,-1.65) {};
+\draw[flow] (4,0) -- (n13.west);
+\draw[flow] (4,-1.65) -- (n16.200);
+% аргументы рекурсивного вызова S (дуги 17-13, 17-16, 17-17)
+\draw[flow] (n17.east) -- (7.6,-3) |- (n13.-40);
+\node[junction] at (7.6,-1.5) {};
+\draw[flow] (7.6,-1.5) -- (n16.east);
+\draw[flow] (n17.-115) -- ++(0,-0.4) -| (n17.-65);
+% результат r и результат F
+\draw[flow] (n4) -- (n11);
+\draw[flow] (n6) -- (n11);
+\draw[flow] (n8) -- (n11);
+\draw[flow] (n19.south) -- (6.5,-6.8) -| (n11.south);
+\draw[flow] (n11) -- (n18);
+% результат t и результат S
+\draw[flow] (n14.south) |- (n19.east);
+\draw[flow] (n18) -- (n19);
+\draw[flow] (n19.30) -- (7.4,-5.78) |- (n18.-30);
+\end{tikzpicture}

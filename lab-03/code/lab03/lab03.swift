@@ -18,22 +18,14 @@ import Algorithms
 
 @main
 struct App {
-//    var s: Int?
-//    var k: Int?
-    
-    var running = true
     func run() {
-        while running {
-            guard let s = readNumer("Введите s: ") else {
-                continue
-            }
-            
-            guard let k = readNumer("Введите k: ") else {
-                continue
-            }
-            
-            showResult(s: s, k: k)
+        guard let k = readNatural("Введите k (количество цифр): "),
+              let s = readNatural("Введите s (сумма цифр): ") else {
+            print("\nВвод прерван")
+            return
         }
+
+        showResult(s: s, k: k)
     }
     
     func showResult(s: Int, k: Int) {
@@ -44,18 +36,20 @@ struct App {
         print("Рекурсивный алгоритм -- \(recursiveResult)")
     }
     
-    func readNumer(_ msg: String?) -> Int? {
-        if let msg {
+    /// Запрашивает натуральное число, пока оно не будет введено корректно.
+    /// Возвращает nil, если ввод закончился.
+    func readNatural(_ msg: String) -> Int? {
+        while true {
             print(msg, terminator: "")
+            guard let line = readLine() else { return nil }
+            if let num = Int(line.trimmingCharacters(in: .whitespaces)), num >= 1 {
+                return num
+            }
+            print("Ошибка: требуется натуральное число")
         }
-        guard let numStr = readLine() else { return nil }
-        return Int(numStr)
     }
     
     static func main() {
-        let app = App()
-//        app.run()
-        app.showResult(s: 15, k: 5)
+        App().run()
     }
 }
-

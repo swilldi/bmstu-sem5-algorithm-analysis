@@ -8,8 +8,8 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "lab01",
-            path: ".",
-            sources: ["code", "test"]
+            path: "code",
+            // sources: ["code", "test"]
         ),
 
     ],
