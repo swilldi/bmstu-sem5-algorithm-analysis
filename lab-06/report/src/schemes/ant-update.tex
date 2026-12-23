@@ -1,0 +1,36 @@
+\begin{tikzpicture}[
+    node distance=6.5mm,
+    every node/.append style={font=\small\setstretch{1}},
+    loop start/.append style={minimum height=10mm},
+    loop end/.append style={minimum height=8mm}
+]
+    \node[terminator,minimum height=8mm] (start) {Начало};
+    \node[process,minimum height=8mm,below=of start] (init) {$\tau'\gets$ нулевая матрица $N\times N$};
+    \node[loop start,below=of init] (evap)
+        {Цикл испарения $r$\\от 0 до $N(N-1)-1$, шаг 1};
+    \node[process,below=of evap] (shrink)
+        {$(i,j)\gets E[r]$\\$\tau'_{ij}\gets(1-\rho)\tau_{ij}$};
+    \node[loop end,below=of shrink] (evap-end) {Цикл испарения $r$};
+    \node[loop start,below=of evap-end] (route)
+        {Цикл по муравьям $k$\\от 0 до $N-1$, шаг 1};
+    \node[process,minimum height=8mm,below=of route] (deposit) {$q_k\gets Q/L_k$};
+    \node[loop start,below=of deposit] (arc)
+        {Цикл по дугам маршрута $r$\\от 0 до $N-2$, шаг 1};
+    \node[process,below=of arc] (add)
+        {$(i,j)\gets(R_k[r],R_k[r+1])$\\$\tau'_{ij}\gets\tau'_{ij}+q_k$};
+    \node[loop end,below=of add] (arc-end) {Цикл по дугам маршрута $r$};
+    \node[loop end,below=of arc-end] (route-end) {Цикл по муравьям $k$};
+    \node[loop start,below=of route-end] (clamp)
+        {Цикл ограничения снизу $r$\\от 0 до $N(N-1)-1$, шаг 1};
+    \node[process,below=of clamp] (floor)
+        {$(i,j)\gets E[r]$\\$\tau'_{ij}\gets\max(\tau_{\min},\tau'_{ij})$};
+    \node[loop end,below=of floor] (clamp-end)
+        {Цикл ограничения снизу $r$};
+    \node[data,minimum height=8mm,below=of clamp-end] (result) {Вернуть $\tau'$};
+    \node[terminator,minimum height=8mm,below=of result] (end) {Конец};
+
+    \foreach \a/\b in {start/init,init/evap,evap/shrink,shrink/evap-end,evap-end/route,
+                          route/deposit,deposit/arc,arc/add,add/arc-end,arc-end/route-end,
+                          route-end/clamp,clamp/floor,floor/clamp-end,clamp-end/result,result/end}
+        \draw[flow] (\a.south) -- (\b.north);
+\end{tikzpicture}

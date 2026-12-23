@@ -1,0 +1,22 @@
+\begin{tikzpicture}[
+    node distance=7mm,
+    every node/.append style={font=\small\setstretch{1}}
+]
+    \node[terminator] (start) {Начало};
+    \node[data,below=of start] (input) {Стартовый город $k$,\\матрицы $D$, $\eta$, $\tau$, параметр $\alpha$};
+    \node[process,below=of input] (init)
+        {$R\gets(k)$, $L\gets 0$, $i\gets k$.\\Отметить только $k$ посещённым};
+    \node[loop start,below=of init] (step)
+        {Цикл по шагам маршрута $p$\\от 1 до $N-1$, шаг 1};
+    \node[predefined,below=of step] (select)
+        {Выбрать город $j$ по строкам $\eta_i$, $\tau_i$ и отметкам};
+    \node[process,below=of select] (attach)
+        {Дополнить $R$ городом $j$, отметить $j$.\\$L\gets L+d_{ij}$, $i\gets j$};
+    \node[loop end,below=of attach] (last) {Цикл по шагам маршрута $p$};
+    \node[data,below=of last] (output) {Вернуть $(R,L)$};
+    \node[terminator,below=of output] (end) {Конец};
+
+    \foreach \a/\b in {start/input,input/init,init/step,step/select,select/attach,
+                          attach/last,last/output,output/end}
+        \draw[flow] (\a.south) -- (\b.north);
+\end{tikzpicture}

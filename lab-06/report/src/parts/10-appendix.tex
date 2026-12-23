@@ -1,0 +1,81 @@
+\clearpage
+\section*{ПРИЛОЖЕНИЕ А}
+\phantomsection
+\label{app:maps}
+\addcontentsline{toc}{section}{ПРИЛОЖЕНИЕ А Карты и матрицы времени перелёта}
+\begin{center}
+    \bfseries Карты и матрицы времени перелёта
+\end{center}
+
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{А.\arabic{figure}}
+\renewcommand{\theHfigure}{A.\arabic{figure}}
+\setcounter{table}{0}
+\renewcommand{\thetable}{А.\arabic{table}}
+\renewcommand{\theHtable}{A.\arabic{table}}
+
+На картах координаты указаны в километрах.
+Заливкой отмечена горная зона с запасом безопасности.
+Пунктир показывает прямой отрезок между городами 3 и 4, а сплошная линия со стрелкой~--- рассчитанный путь облёта для дуги $3\to4$.
+В матрицах строка $i$ соответствует городу отправления, столбец $j$~--- городу назначения.
+
+\newcommand{\flightgraph}[1]{%
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.94\linewidth]{output/figures/map-#1.pdf}
+        \caption{Карта для графа~#1}
+        \label{fig:flight-map-#1}
+    \end{figure}
+    \begin{table}[H]
+        \caption{Матрица времени перелёта для графа~#1, с}
+        \label{tbl:flight-times-#1}
+        \centering
+        \setlength{\extrarowheight}{2pt}
+        \input{output/figures/times-#1.tex}
+    \end{table}
+}
+
+\flightgraph{1}
+\clearpage
+\flightgraph{2}
+\clearpage
+\flightgraph{3}
+
+\clearpage
+\section*{ПРИЛОЖЕНИЕ Б}
+\phantomsection
+\label{app:study}
+\addcontentsline{toc}{section}{ПРИЛОЖЕНИЕ Б Результаты параметризации}
+\begin{center}
+    \bfseries Результаты параметризации
+\end{center}
+
+\setcounter{table}{0}
+\renewcommand{\thetable}{Б.\arabic{table}}
+\renewcommand{\theHtable}{B.\arabic{table}}
+
+В таблицах~\ref{tbl:study-10}--\ref{tbl:study-50} приведены максимальные отклонения от эталонного времени за десять запусков на каждом графе.
+В столбце «Класс» указан максимум по трём графам.
+
+\newcommand{\studytable}[1]{%
+    \begin{table}[H]
+        \caption{Максимальные отклонения при $t_{\max}=#1$, с}
+        \label{tbl:study-#1}
+        \centering
+        \begin{singlespace}
+        \setlength{\extrarowheight}{2pt}
+        \begin{tabular}{|c|c|r|r|r|r|}
+            \hline
+            $\alpha$ & $\rho$ & Граф~1 & Граф~2 & Граф~3 & Класс \\
+            \hhline{|=:=:=:=:=:=|}
+            \inputrows output/figures/study-#1.tex
+        \end{tabular}
+        \end{singlespace}
+    \end{table}
+}
+
+\studytable{10}
+\clearpage
+\studytable{20}
+\clearpage
+\studytable{50}

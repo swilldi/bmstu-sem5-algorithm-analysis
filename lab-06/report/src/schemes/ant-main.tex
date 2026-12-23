@@ -1,0 +1,35 @@
+\begin{tikzpicture}[
+    node distance=5.5mm,
+    every node/.append style={font=\small\setstretch{1}}
+]
+    \node[terminator] (start) {Начало};
+    \node[data,below=of start] (input)
+        {$D$, $N$, $\alpha$, $\rho$, $t_{\max}$, \texttt{draw}};
+    \node[predefined,below=of input] (validation)
+        {Проверить параметры и матрицу $D$};
+    \node[decision,below=of validation] (single) {$N=1$?};
+    \node[predefined,below=of single] (init)
+        {Вычислить $Q$, задать $\eta$ и $\tau$.\\$L_*\gets\text{не задано}$};
+    \node[process,right=13mm of init] (single-result) {$(R_*,L_*)\gets((0),0)$};
+    \node[loop start,below=of init] (day)
+        {Цикл по дням $t$\\от 1 до $t_{\max}$, шаг 1};
+    \node[loop start,below=of day] (ant)
+        {Цикл по муравьям $k$\\от 0 до $N-1$, шаг 1};
+    \node[predefined,below=of ant] (route) {Построить $(R_k,L_k)$\\из города $k$};
+    \node[process,below=of route] (save)
+        {Сохранить $(R_k,L_k)$.\\При улучшении заменить\\$(R_*,L_*)$};
+    \node[loop end,below=of save] (ants-done) {Цикл по муравьям $k$};
+    \node[predefined,below=of ants-done] (night) {Обновить $\tau$\\по маршрутам дня};
+    \node[loop end,below=of night] (days-done) {Цикл по дням $t$};
+    \node[data,below=of days-done] (output) {Вернуть $(R_*,L_*)$};
+    \coordinate (join) at ([yshift=2.75mm]output.north);
+    \node[terminator,below=of output] (end) {Конец};
+
+    \foreach \a/\b in {start/input,input/validation,validation/single,init/day,day/ant,ant/route,route/save,
+                          save/ants-done,ants-done/night,night/days-done,days-done/output,output/end}
+        \draw[flow] (\a.south) -- (\b.north);
+    \draw[flow] (single.east) -- node[above] {да}
+        (single.east -| single-result.north) -- (single-result.north);
+    \draw[flow] (single.south) -- node[left] {нет} (init.north);
+    \draw[flow] (single-result.south) |- (join);
+\end{tikzpicture}

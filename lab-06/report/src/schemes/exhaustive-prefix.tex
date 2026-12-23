@@ -1,0 +1,38 @@
+\begin{tikzpicture}[node distance=4mm,every node/.append style={font=\small\setstretch{1}}]
+    \node[terminator] (start) {Начало};
+    \node[data,below=of start] (input) {Глубина $p$, стоимость $L$};
+    \node[process,below=of input] (flag) {$b\gets\text{ложь}$};
+    \node[decision,below=of flag] (complete) {$p=N$?};
+    \node[decision,anchor=north] (best) at ([xshift=74mm,yshift=-5mm]complete.center)
+        {$L_*$ отсутствует\\или $L<L_*$?};
+    \node[process,below=6mm of best] (record) {$L_*\gets L$, $b\gets\text{истина}$};
+
+    \node[loop start,below=of complete] (first)
+        {Цикл перебора $s$\\от $p$ до $N-1$, шаг 1};
+    \node[process,below=of first] (swap) {Обменять $R[p]$ и $R[s]$.\\$L'\gets L$, при $p>0$\\$L'\gets L+d_{R[p-1],R[p]}$};
+    \node[predefined,below=of swap] (child) {$c\gets$ Обход $(p+1,L')$};
+    \node[decision,below=of child] (changed) {$c=\text{истина}$?};
+    \node[process,anchor=north] (commit) at ([xshift=74mm,yshift=-5mm]changed.center)
+        {$R_*[p]\gets R[p]$\\$b\gets\text{истина}$};
+    \node[process,below=13mm of changed] (undo) {Обменять $R[p]$ и $R[s]$};
+    \node[loop end,below=of undo] (last)
+        {Цикл перебора $s$};
+    \node[data,below=8mm of last] (output) {Вернуть $b$};
+    \node[terminator,below=of output] (end) {Конец};
+
+    \coordinate (leaf-join) at ([xshift=9mm,yshift=-5mm]record.south east);
+    \coordinate (undo-join) at ([yshift=3mm]undo.north);
+    \coordinate (output-join) at ([yshift=4mm]output.north);
+
+    \foreach \a/\b in {start/input,input/flag,flag/complete,first/swap,swap/child,
+                          child/changed,undo/last,last/output,output/end}
+        \draw[flow] (\a.south) -- (\b.north);
+    \draw[flow] (complete.south) -- node[left] {нет} (first.north);
+    \draw[flow] (complete.east) -| node[pos=0.25,above] {да} (best.north);
+    \draw[flow] (best.south) -- node[left] {да} (record.north);
+    \draw[flow] (best.east) -- node[above] {нет} (best.east -| leaf-join) |- (output-join);
+    \draw[flow] (record.south) |- (leaf-join);
+    \draw[flow] (changed.east) -| node[pos=0.25,above] {да} (commit.north);
+    \draw[flow] (changed.south) -- node[pos=0.25,left] {нет} (undo.north);
+    \draw[flow] (commit.south) |- (undo-join);
+\end{tikzpicture}

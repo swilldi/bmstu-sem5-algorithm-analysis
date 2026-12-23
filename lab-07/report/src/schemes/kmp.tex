@@ -1,0 +1,35 @@
+\begin{tikzpicture}[scheme]
+    \node[terminator] (start) at (0,0) {Начало};
+    \node[data] (in) at (0,14) {$T$, $P$, режим};
+    \node[predefined] (pre) at (0,28) {Построить $\pi$ для $P$};
+    \node[process] (init) at (0,42) {$R\gets[\ ]$, $i\gets 0$, $j\gets 0$};
+    \node[decision] (more) at (0,62) {$i<n$?};
+    \node[decision] (eq) at (0,84) {$T[i]=P[j]$?};
+    \node[process] (inc) at (0,102) {$i\gets i+1$, $j\gets j+1$};
+    \node[decision] (full) at (0,120) {$j=m$?};
+    \node[process] (save) at (0,138) {Добавить $i-m$ в $R$};
+    \node[decision] (stop) at (0,156) {Первое?};
+    \node[process] (resume) at (0,174) {$j\gets\pi[j-1]$};
+    \node[decision] (back) at (60,84) {$j>0$?};
+    \node[process] (reset) at (60,106) {$j\gets\pi[j-1]$};
+    \node[process] (next) at (60,62) {$i\gets i+1$};
+    \node[data] (out) at (0,193) {Вернуть $R$};
+    \node[terminator] (end) at (0,207) {Конец};
+    \foreach \a/\b in {start/in,in/pre,pre/init,init/more,inc/full,save/stop,out/end}
+        \draw[link] (\a.south) -- (\b.north);
+    \draw[link] (more.south) -- node[left]{да} (eq.north);
+    \draw[link] (more.west) -- node[above,pos=.23]{нет} (-45,62)
+        |- ([yshift=3.5mm]out.north);
+    \draw[link] (eq.south) -- node[left]{да} (inc.north);
+    \draw[link] (eq.east) -- node[above]{нет} (back.west);
+    \draw[link] (back.north) -- node[right]{нет} (next.south);
+    \draw[link] (back.south) -- node[right]{да} (reset.north);
+    \draw[link] (reset.east) -- (90,106) |- (0,50);
+    \draw[link] (next.north) -- (60,50);
+    \draw[link] (full.south) -- node[left]{да} (save.north);
+    \draw[link] (full.west) -- node[above]{нет} (-35,120);
+    \draw[link] (stop.south) -- node[left]{нет} (resume.north);
+    \draw[link] (stop.east) -- node[above]{да} (60,156)
+        |- ([yshift=7mm]out.north) -- (out.north);
+    \draw[link] (resume.west) -- (-35,174) |- (0,50);
+\end{tikzpicture}

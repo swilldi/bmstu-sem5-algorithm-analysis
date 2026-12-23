@@ -1,0 +1,130 @@
+\input{preamble.tex}
+
+% Настройки, специфичные для данного отчёта
+\usepackage{multirow}
+\usepackage{fancyvrb}
+
+% ---- Настройки оформления по ГОСТ 7.32-2017 ----
+% п. 6.8.1: выше и ниже каждой формулы не менее одной свободной строки
+\makeatletter
+\newcommand{\gostdisplayskips}{%
+    \setlength{\abovedisplayskip}{\baselineskip}%
+    \setlength{\abovedisplayshortskip}{\baselineskip}%
+    \setlength{\belowdisplayskip}{\baselineskip}%
+    \setlength{\belowdisplayshortskip}{\baselineskip}}
+\g@addto@macro\normalsize{\gostdisplayskips}
+\AtBeginDocument{\gostdisplayskips}
+\makeatother
+% п. 6.8.2: пояснение начинается со слова «где» с абзаца
+\newcommand{\where}{\par\noindent\hspace*{1.25cm}где}
+% п. 6.5.7, 6.6.3: «Рисунок 1 — Наименование»; многострочное наименование —
+% через один межстрочный интервал
+\DeclareCaptionLabelSeparator{gostdash}{~---~}
+\captionsetup{labelsep=gostdash,font=singlespacing}
+% п. 6.13: записи содержания выровнены влево, номер страницы соединён
+% с наименованием отточием, полужирный шрифт не используется
+\makeatletter
+\renewcommand*\l@section{%
+    \addpenalty\@secpenalty\addvspace{0.25em}%
+    \@dottedtocline{1}{0pt}{1.5em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.3em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{3.8em}{3.2em}}
+\makeatother
+% Заголовок пункта (третий уровень) оформлен так же, как заголовок подраздела
+\titleformat{\subsubsection}[hang]
+    {\normalfont\normalsize\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000}
+    {\hspace*{1.25cm}\thesubsubsection}{\fontdimen2\font}{}
+\titlespacing*{\subsubsection}{0pt}
+    {3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+% строки таблицы из файла без лишней пустой строки в конце
+\makeatletter\let\inputrows\@@input\makeatother
+\hypersetup{
+    pdftitle={Методы решения задачи коммивояжёра},
+    pdfauthor={Дудырев Д.~С.}
+}
+\graphicspath{{image/}}
+\tikzset{
+    % Контуры блоков вписаны в прямоугольники одной ширины.
+    algorithm block/.style={rectangle,draw=none,align=flush center,
+        minimum width=64mm,text width=54mm,minimum height=9mm,
+        inner xsep=5mm,inner ysep=2pt,outer sep=0pt},
+    terminator/.style={algorithm block,draw,rounded corners=4mm},
+    process/.style={algorithm block,draw},
+    data/.style={algorithm block,append after command={\pgfextra{\draw
+        ([xshift=4mm]\tikzlastnode.north west) -- (\tikzlastnode.north east) --
+        ([xshift=-4mm]\tikzlastnode.south east) -- (\tikzlastnode.south west) -- cycle;}}},
+    decision/.style={algorithm block,minimum height=18mm,
+        append after command={\pgfextra{\draw
+            (\tikzlastnode.north) -- (\tikzlastnode.east) --
+            (\tikzlastnode.south) -- (\tikzlastnode.west) -- cycle;}}},
+    % предопределённый процесс: дополнительные вертикальные линии у боковых сторон
+    predefined/.style={process,path picture={
+        \draw ([xshift=3mm]path picture bounding box.north west) --
+              ([xshift=3mm]path picture bounding box.south west);
+        \draw ([xshift=-3mm]path picture bounding box.north east) --
+              ([xshift=-3mm]path picture bounding box.south east);}},
+    % граница цикла: в v2 контур рисуется в path picture и обрезается по
+    % самому контуру (видна половина толщины линии, стороны пропадают при
+    % просмотре); здесь контур рисуется поверх узла без обрезки
+    loop start/.style={algorithm block,minimum height=10.5mm,
+        append after command={\pgfextra{\draw[black]
+            ([yshift=-5mm]\tikzlastnode.north west) --
+            ([xshift=5mm]\tikzlastnode.north west) --
+            ([xshift=-5mm]\tikzlastnode.north east) --
+            ([yshift=-5mm]\tikzlastnode.north east) --
+            (\tikzlastnode.south east) --
+            (\tikzlastnode.south west) -- cycle;}}},
+    loop end/.style={algorithm block,
+        append after command={\pgfextra{\draw[black]
+            (\tikzlastnode.north west) --
+            (\tikzlastnode.north east) --
+            ([yshift=5mm]\tikzlastnode.south east) --
+            ([xshift=-5mm]\tikzlastnode.south east) --
+            ([xshift=5mm]\tikzlastnode.south west) --
+            ([yshift=5mm]\tikzlastnode.south west) -- cycle;}}},
+    sprocess/.style={process,text width=26mm,minimum width=34mm},
+    spredefined/.style={predefined,text width=26mm,minimum width=34mm},
+    sdecision/.style={decision,minimum width=28mm,minimum height=13mm}
+}
+% Подпись листинга снизу; листинг не разрывается (окружение minipage)
+\lstset{captionpos=b}
+% Кириллица в листингах: без literate XeTeX выводит её вне очереди
+% Переносы строк листинга выполняются через \discretionary, а преамбула v2
+% запрещает их штрафом 10000; внутри листингов штраф снижается
+% Моноширинный Menlo сохраняет отступы в листингах; Scale 0,86 даёт 12 пт
+% (ГОСТ 7.32-2017, п. 6.1.1: не менее 12 пт). \texttt в тексте — Times.
+\newfontfamily\listingfont{Menlo}[Scale=0.86]
+\newcommand{\numberedlisting}[3]{%
+    \par\nopagebreak\medskip
+    \noindent\begin{minipage}{\dimexpr\linewidth-0.5mm\relax}
+        \renewcommand{\theFancyVerbLine}{\rmfamily\small\arabic{FancyVerbLine}}%
+        \VerbatimInput[frame=single,numbers=left,numberblanklines=true,xleftmargin=9mm,numbersep=5pt,
+            formatcom=\listingfont,baselinestretch=1]{#1}
+        \captionsetup{hypcap=false}
+        \captionof{lstlisting}{#2}
+        \label{#3}
+    \end{minipage}\par
+}
+\lstset{basicstyle={\listingfont\normalsize\setstretch{1}\hyphenpenalty=50\relax\exhyphenpenalty=50\relax},
+    columns=fixed,basewidth=0.6em,breakatwhitespace=true}
+\lstset{extendedchars=true,literate={-}{{\char"2D}}1 {*}{{\char"2A}}1 {"}{{\textquotedbl}}1 {а}{{а}}1 {б}{{б}}1 {в}{{в}}1 {г}{{г}}1 {д}{{д}}1 {е}{{е}}1 {ё}{{ё}}1 {ж}{{ж}}1 {з}{{з}}1 {и}{{и}}1 {й}{{й}}1 {к}{{к}}1 {л}{{л}}1 {м}{{м}}1 {н}{{н}}1 {о}{{о}}1 {п}{{п}}1 {р}{{р}}1 {с}{{с}}1 {т}{{т}}1 {у}{{у}}1 {ф}{{ф}}1 {х}{{х}}1 {ц}{{ц}}1 {ч}{{ч}}1 {ш}{{ш}}1 {щ}{{щ}}1 {ъ}{{ъ}}1 {ы}{{ы}}1 {ь}{{ь}}1 {э}{{э}}1 {ю}{{ю}}1 {я}{{я}}1 {А}{{А}}1 {Б}{{Б}}1 {В}{{В}}1 {Г}{{Г}}1 {Д}{{Д}}1 {Е}{{Е}}1 {Ё}{{Ё}}1 {Ж}{{Ж}}1 {З}{{З}}1 {И}{{И}}1 {Й}{{Й}}1 {К}{{К}}1 {Л}{{Л}}1 {М}{{М}}1 {Н}{{Н}}1 {О}{{О}}1 {П}{{П}}1 {Р}{{Р}}1 {С}{{С}}1 {Т}{{Т}}1 {У}{{У}}1 {Ф}{{Ф}}1 {Х}{{Х}}1 {Ц}{{Ц}}1 {Ч}{{Ч}}1 {Ш}{{Ш}}1 {Щ}{{Щ}}1 {Ъ}{{Ъ}}1 {Ы}{{Ы}}1 {Ь}{{Ь}}1 {Э}{{Э}}1 {Ю}{{Ю}}1 {Я}{{Я}}1 {–}{{–}}1 {—}{{—}}1 {«}{{«}}1 {»}{{»}}1 {№}{{№}}1}
+\lstdefinelanguage{Swift}{
+    morekeywords={func,let,var,if,else,for,in,return,import,public,struct,
+        break,guard,static,true,false,nil},
+    sensitive=true,
+    morecomment=[l]{//},
+    morestring=[b]"
+}
+
+\begin{document}
+\input{parts/01-title.tex}
+\input{parts/02-content.tex}
+\input{parts/03-introduction.tex}
+\input{parts/04-analysis.tex}
+\input{parts/05-construction.tex}
+\input{parts/06-technological.tex}
+\input{parts/07-research.tex}
+\input{parts/08-conclusion.tex}
+\input{parts/09-bibliography.tex}
+\input{parts/10-appendix.tex}
+\end{document}

@@ -1,0 +1,30 @@
+\begin{tikzpicture}[node distance=7mm,every node/.append style={font=\small\setstretch{1}}]
+    \node[terminator] (start) {Начало};
+    \node[data,below=of start] (data)
+        {$\eta_i$, $\tau_i$, $\alpha$, \texttt{draw}\\Отметки о посещениях};
+    \node[process,below=of data] (inputs)
+        {Собрать непосещённые города $C$ в порядке индексов\\$m\gets |C|$};
+    \node[process,below=of inputs] (logs)
+        {Вычислить $\ell_j$ для $j\in C$ и найти $\ell_{\max}$};
+    \node[process,below=of logs] (tickets)
+        {Вычислить веса $b_j$ для $j\in C$\\и сумму $S$ по всем городам};
+    \node[process,below=of tickets] (draw)
+        {Выбрать целое $u$ из $[0,S)$\\$A\gets 0$};
+    \node[loop start,below=of draw] (candidate)
+        {Цикл по городам $j$\\от 0 до $N-1$, шаг 1};
+    \node[process,below=of candidate] (sum) {$A\gets A+b_j$};
+    \node[decision,below=of sum] (found) {$u<A$?};
+    \node[loop end,below=of found] (last)
+        {Цикл по городам $j$};
+    \node[data,below=of last] (result) {Вернуть $j$};
+    \node[terminator,below=of result] (end) {Конец};
+    \coordinate (join) at ([yshift=3.5mm]result.north);
+    \coordinate (exit) at ([xshift=9mm]last.east |- found.east);
+
+    \foreach \a/\b in {start/data,data/inputs,inputs/logs,logs/tickets,tickets/draw,draw/candidate,
+                          candidate/sum,sum/found,result/end}
+        \draw[flow] (\a.south) -- (\b.north);
+    \draw[flow] (found.east) -- node[above] {да} (exit) |- (join);
+    \draw[flow] (found.south) -- node[left] {нет} (last.north);
+    \draw[flow] (last.south) -- (result.north);
+\end{tikzpicture}

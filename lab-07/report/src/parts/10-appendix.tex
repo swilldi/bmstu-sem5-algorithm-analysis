@@ -1,0 +1,71 @@
+\clearpage
+\section*{ПРИЛОЖЕНИЕ А}
+\phantomsection
+\label{app:first}
+\addcontentsline{toc}{section}{ПРИЛОЖЕНИЕ А Поиск первого вхождения}
+\begin{center}
+    \bfseries Поиск первого вхождения
+\end{center}
+\setcounter{table}{0}
+\renewcommand{\thetable}{А.\arabic{table}}
+\renewcommand{\theHtable}{A.\arabic{table}}
+
+Здесь $s$~--- индекс первого вхождения, $C_{\text{ст}}$ и $C_{\text{КМП}}$~--- число сравнений при поиске без подготовки.
+
+\setlength{\intextsep}{6pt}
+\newcommand{\firstresults}[3]{%
+    \begin{table}[H]
+        \caption{Первое вхождение \texttt{#1} и \texttt{#2}}
+        \centering
+        \begin{singlespace}
+        \small
+        \renewcommand{\arraystretch}{1}
+        \begin{tabular}{|r|l|r|r|r|r|r|r|}
+            \hline
+            \multirow{2}{*}{$n$} & \multirow{2}{*}{Положение} &
+            \multicolumn{3}{c|}{\texttt{#1}} & \multicolumn{3}{c|}{\texttt{#2}} \\
+            \cline{3-8}
+            & & $s$ & $C_{\text{ст}}$ & $C_{\text{КМП}}$ & $s$ & $C_{\text{ст}}$ & $C_{\text{КМП}}$ \\
+            \hhline{|=:=:=:=:=:=:=:=|}
+            \inputrows output/figures/first-#3.tex
+        \end{tabular}
+        \end{singlespace}
+    \end{table}}
+\firstresults{static}{main}{single}
+\firstresults{func}{print}{multiple}
+
+\clearpage
+\section*{ПРИЛОЖЕНИЕ Б}
+\phantomsection
+\label{app:all}
+\addcontentsline{toc}{section}{ПРИЛОЖЕНИЕ Б Поиск всех вхождений}
+\begin{center}
+    \bfseries Поиск всех вхождений
+\end{center}
+\setcounter{table}{0}
+\renewcommand{\thetable}{Б.\arabic{table}}
+\renewcommand{\theHtable}{B.\arabic{table}}
+
+При поиске всех вхождений перестановка функции \texttt{main} не изменила число сравнений и присваиваний.
+В таблице~\ref{tab:all} приведены число вхождений $r$, число сравнений $C$ и число присваиваний $A$ при поиске.
+Величина $C_\Sigma$ учитывает также построение автомата КМП.
+При $\Delta=C_{\text{ст}}-C_\Sigma>0$ для КМП потребовалось меньше сравнений, чем для стандартного алгоритма.
+
+\begin{table}[H]
+    \caption{Измеренные затраты на поиск всех вхождений}
+    \label{tab:all}
+    \centering\small
+    \begin{singlespace}
+    \setlength{\extrarowheight}{3pt}
+    \begin{tabular}{|l|r|r|r|r|r|r|r|r|}
+        \hline
+        Образец & $n$ & $r$ & $C_{\text{ст}}$ & $C_{\text{КМП}}$ & $C_\Sigma$ &
+        $\Delta$ & $A_{\text{ст}}$ & $A_{\text{КМП}}$ \\
+        \hhline{|=:=:=:=:=:=:=:=:=|}
+        \inputrows output/figures/all-results.tex
+    \end{tabular}
+    \end{singlespace}
+\end{table}
+
+При подготовке образца \texttt{static} выполнено 5 сравнений и 13 присваиваний, для \texttt{main} и \texttt{func}~--- по 3 сравнения и 9 присваиваний, для \texttt{print}~--- 4 сравнения и 11 присваиваний.
+Для стандартного алгоритма подготовка образца не требуется.

@@ -1,0 +1,89 @@
+\input{preamble.tex}
+
+% Настройки, специфичные для данного отчёта
+\usepackage{multirow}
+\usepackage{fancyvrb}
+
+% ---- Настройки оформления по ГОСТ 7.32-2017 ----
+% п. 6.8.1: выше и ниже каждой формулы не менее одной свободной строки
+\makeatletter
+\newcommand{\gostdisplayskips}{%
+    \setlength{\abovedisplayskip}{\baselineskip}%
+    \setlength{\abovedisplayshortskip}{\baselineskip}%
+    \setlength{\belowdisplayskip}{\baselineskip}%
+    \setlength{\belowdisplayshortskip}{\baselineskip}}
+\g@addto@macro\normalsize{\gostdisplayskips}
+\AtBeginDocument{\gostdisplayskips}
+\makeatother
+% п. 6.8.2: пояснение начинается со слова «где» с абзаца
+\newcommand{\where}{\par\noindent\hspace*{1.25cm}где}
+% п. 6.5.7, 6.6.3: «Рисунок 1 — Наименование»; многострочное наименование —
+% через один межстрочный интервал
+\DeclareCaptionLabelSeparator{gostdash}{~---~}
+\captionsetup{labelsep=gostdash,font=singlespacing}
+% п. 6.13: записи содержания выровнены влево, номер страницы соединён
+% с наименованием отточием, полужирный шрифт не используется
+\makeatletter
+\renewcommand*\l@section{%
+    \addpenalty\@secpenalty\addvspace{0.25em}%
+    \@dottedtocline{1}{0pt}{1.5em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.3em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{3.8em}{3.2em}}
+\makeatother
+% Заголовок пункта (третий уровень) оформлен так же, как заголовок подраздела
+\titleformat{\subsubsection}[hang]
+    {\normalfont\normalsize\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000}
+    {\hspace*{1.25cm}\thesubsubsection}{\fontdimen2\font}{}
+\titlespacing*{\subsubsection}{0pt}
+    {3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+% строки таблицы из файла без лишней пустой строки в конце
+\makeatletter\let\inputrows\@@input\makeatother
+\hypersetup{
+    pdftitle={Алгоритмы поиска},
+    pdfauthor={Дудырев Д.~С.}
+}
+\graphicspath{{image/}}
+% Подпись листинга снизу; листинг не разрывается (окружение minipage)
+\lstset{captionpos=b}
+% Моноширинный Menlo сохраняет отступы в листингах; Scale 0,86 даёт 12 пт
+% (ГОСТ 7.32-2017, п. 6.1.1: не менее 12 пт). \texttt в тексте — Times.
+\newfontfamily\listingfont{Menlo}[Scale=0.86]
+\newcommand{\numberedlisting}[3]{%
+    \par\nopagebreak\medskip
+    \noindent\begin{minipage}{\dimexpr\linewidth-0.5mm\relax}
+        \renewcommand{\theFancyVerbLine}{\rmfamily\small\arabic{FancyVerbLine}}%
+        \VerbatimInput[frame=single,numbers=left,numberblanklines=true,xleftmargin=9mm,numbersep=5pt,
+            formatcom=\listingfont,baselinestretch=1]{#1}
+        \captionsetup{hypcap=false,skip=3pt}
+        \captionof{lstlisting}{#2}
+        \label{#3}
+    \end{minipage}\par\smallskip
+}
+
+\definecolor{stdbar}{HTML}{304E68}
+\definecolor{kmpbar}{HTML}{B6D5E3}
+\newcommand{\legendbars}{%
+    \par\centering\small
+    \tikz\draw[fill=stdbar] (0,0) rectangle (5mm,3mm);~стандартный алгоритм\hspace{7mm}%
+    \tikz\draw[fill=kmpbar] (0,0) rectangle (5mm,3mm);~КМП\par}
+\newcommand{\histogram}[2]{%
+    \begin{figure}[H]
+        \centering
+        \input{output/figures/#1.tex}
+        \legendbars
+        \caption{#2}
+        \label{fig:#1}
+    \end{figure}}
+\setcounter{tocdepth}{2}
+\begin{document}
+\input{parts/01-title.tex}
+\input{parts/02-content.tex}
+\input{parts/03-introduction.tex}
+\input{parts/04-analysis.tex}
+\input{parts/05-construction.tex}
+\input{parts/06-technological.tex}
+\input{parts/07-research.tex}
+\input{parts/08-conclusion.tex}
+\input{parts/09-bibliography.tex}
+\input{parts/10-appendix.tex}
+\end{document}

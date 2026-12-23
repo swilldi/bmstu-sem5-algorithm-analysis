@@ -1,0 +1,12 @@
+\begin{tikzpicture}[node distance=5mm,every node/.append style={font=\small\setstretch{1}}]
+    \node[terminator] (start) {Начало};
+    \node[data,below=of start] (input) {Матрица $D$, число городов $N$};
+    \node[predefined,below=of input] (validation) {Проверить матрицу $D$};
+    \node[process,below=of validation] (init)
+        {$R\gets(0,\ldots,N-1)$, выделить $R_*$, $L_*$ пока отсутствует};
+    \node[predefined,below=of init] (search) {Обход $(0,0)$};
+    \node[data,below=of search] (output) {Вернуть $(R_*,L_*)$};
+    \node[terminator,below=of output] (end) {Конец};
+    \foreach \a/\b in {start/input,input/validation,validation/init,init/search,search/output,output/end}
+        \draw[flow] (\a.south) -- (\b.north);
+\end{tikzpicture}

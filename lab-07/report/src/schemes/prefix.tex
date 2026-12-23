@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scheme]
+    \node[terminator] (start) at (0,0) {Начало};
+    \node[data] (in) at (0,16) {Образец $P$};
+    \node[process] (init) at (0,32) {$\pi\gets [0]$, $i\gets 1$, $j\gets 0$};
+    \node[decision] (more) at (0,55) {$i<m$?};
+    \node[decision] (eq) at (0,82) {$P[i]=P[j]$?};
+    \node[process] (inc) at (0,106) {$j\gets j+1$};
+    \node[process] (save) at (0,125) {Добавить $j$ в $\pi$};
+    \node[process] (next) at (0,146) {$i\gets i+1$};
+    \node[decision] (back) at (60,82) {$j>0$?};
+    \node[process] (reset) at (60,57) {$j\gets\pi[j-1]$};
+    \node[process] (zero) at (60,125) {Добавить 0 в $\pi$};
+    \node[data] (out) at (0,166) {Вернуть $\pi$};
+    \node[terminator] (end) at (0,182) {Конец};
+    \foreach \a/\b in {start/in,in/init,init/more,inc/save,save/next,out/end}
+        \draw[link] (\a.south) -- (\b.north);
+    \draw[link] (more.south) -- node[left]{да} (eq.north);
+    \draw[link] (more.west) -- node[above,pos=.23]{нет} (-43,55)
+        |- ([yshift=5mm]out.north) -- (out.north);
+    \draw[link] (eq.south) -- node[left]{да} (inc.north);
+    \draw[link] (eq.east) -- node[above]{нет} (back.west);
+    \draw[link] (back.north) -- node[right]{да} (reset.south);
+    \draw[link] (back.south) -- node[right]{нет} (zero.north);
+    \draw[link] (zero.south) |- (next.east);
+    \draw[link] (reset.north) |- (0,42);
+    \draw[link] (next.west) -- (-35,146) |- (0,42);
+\end{tikzpicture}
