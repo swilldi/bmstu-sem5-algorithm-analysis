@@ -1,0 +1,85 @@
+\input{preamble.tex}
+
+\graphicspath{{image/}}
+\hypersetup{
+    pdftitle={Программирование параллельных потоков},
+    pdfauthor={Дудырев Д. С.}
+}
+
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{1.5em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.8em}}
+\makeatother
+\captionsetup{font=singlespacing}
+\newfontfamily\listingfont{Menlo}[Scale=0.86]
+\lstset{basicstyle={\singlespacing\listingfont\fontsize{11pt}{12pt}\selectfont
+        \hyphenpenalty=50\relax\exhyphenpenalty=50\relax},
+    captionpos=b, columns=fullflexible, breakatwhitespace=true,
+    numberstyle=\normalfont\footnotesize, numbersep=8pt, framesep=4pt,
+    linewidth=\linewidth, xrightmargin=2mm, firstnumber=1,
+    aboveskip=10pt, belowskip=10pt}
+
+\tikzset{
+    block/.style={process,text width=59mm,minimum width=65mm,align=flush center},
+    subroutine/.style={block,text width=54mm,path picture={
+        \draw ([xshift=3mm]path picture bounding box.north west) --
+              ([xshift=3mm]path picture bounding box.south west)
+              ([xshift=-3mm]path picture bounding box.north east) --
+              ([xshift=-3mm]path picture bounding box.south east);
+    }},
+    result/.style={data,text width=52mm,align=flush center},
+    check/.style={decision,aspect=2.4,minimum width=46mm,minimum height=17mm},
+    branch/.style={font=\small,inner sep=2pt}
+}
+
+% Учитываем кириллицу и в строках, которые listings пропускает до firstline.
+\makeatletter
+\lst@InputCatcodes
+\lst@AddToHook{SelectCharTable}{%
+    \lst@CCECUse\lst@ProcessLetter
+    абвгдеёжзийклмнопрстуфхцчшщъыьэюя%
+    АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ^^00}
+\lst@RestoreCatcodes
+\makeatother
+\lstset{literate={-}{{\char"2D}}1 {*}{{\char"2A}}1 {"}{{\textquotedbl}}1}
+
+\newif\iflabmeasured
+\newif\iflabverified
+\InputIfFileExists{output/results.tex}{}{}
+\providecommand{\labcores}{10}
+\providecommand{\labworkers}{1,2,4,8,16,32,64,80}
+
+\newcommand{\timechart}[3]{%
+    \begin{tikzpicture}
+    \begin{axis}[
+        ybar, width=0.96\linewidth, height=62mm, bar width=7mm,
+        ymin=0, enlarge x limits=0.08,
+        enlarge y limits={upper,value=0.22},
+        nodes near coords={\pgfmathprintnumber[fixed,precision=1,use comma]{\pgfplotspointmeta}},
+        nodes near coords style={font=\footnotesize,inner sep=2pt},
+        symbolic x coords={#2}, xtick=data,
+        xlabel={Число рабочих потоков $q$}, ylabel={Время, мс},
+        ymajorgrids, axis line style={black}, grid style={gray!30},
+        tick label style={font=\small}, label style={font=\small},
+        scaled y ticks=false,
+        yticklabel style={/pgf/number format/use comma},
+    ]
+    \addplot[draw=black, fill=black!30] coordinates {#3};
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Реальное время обучения параллельной версии при $N=#1$}
+    \label{fig:time#1}
+}
+
+\begin{document}
+\input{parts/01-title.tex}
+\input{parts/02-content.tex}
+\input{parts/03-introduction.tex}
+\input{parts/04-analysis.tex}
+\input{parts/05-construction.tex}
+\input{parts/06-technological.tex}
+\input{parts/07-research.tex}
+\input{parts/08-conclusion.tex}
+\input{parts/09-bibliography.tex}
+\input{parts/10-appendix.tex}
+\end{document}

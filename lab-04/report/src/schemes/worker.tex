@@ -1,0 +1,23 @@
+\begin{tikzpicture}[node distance=4mm]
+\node[terminator] (start) {Начало};
+\node[result,below=of start] (input) {Документы $A$, энтропия $H(A)$, диапазон признаков};
+\node[block,below=of input] (init) {Признак $t^*$ не выбран,\newline $g^* \gets -\infty$};
+\node[check,below=7mm of init] (next) {Остались\\признаки?};
+\node[block,below=of next] (count) {Взять следующий признак $t$ и подсчитать число документов каждого класса в обеих ветвях};
+\node[check,below=of count] (valid) {Обе ветви\\непусты?};
+\node[block,below=of valid] (gain) {Вычислить прирост\newline информации $I(A,t)$};
+\node[check,below=of gain] (better) {$I(A,t)>g^*$?};
+\node[block,below=of better] (update) {Запомнить признак $t^* \gets t$\newline и прирост $g^* \gets I(A,t)$};
+\node[result,right=6mm of count] (output) {Вернуть признак $t^*$ с наибольшим приростом информации $g^*$ либо \texttt{nil}};
+\node[terminator,below=of output] (end) {Конец};
+\foreach \a/\b in {start/input,input/init,count/valid,gain/better,output/end}
+    \draw[flow] (\a.south) -- (\b.north);
+\draw[flow] (init.south) -- coordinate (loop) (next.north);
+\draw[flow] (next.south) -- node[branch,left=1mm]{да} (count.north);
+\draw[flow] (next.east) -| node[branch,above,pos=0.25]{нет} (output.north);
+\draw[flow] (valid.south) -- node[branch,right=1mm]{да} (gain.north);
+\draw[flow] (better.south) -- node[branch,right=1mm]{да} (update.north);
+\draw[flow] (update.south) -- ++(0,-4mm) -- ++(-41mm,0) coordinate (left) |- (loop);
+\foreach \test in {valid,better}
+    \draw[flow] (\test.west) -- node[branch,above]{нет} (\test.west -| left);
+\end{tikzpicture}

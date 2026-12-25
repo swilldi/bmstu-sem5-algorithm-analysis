@@ -1,0 +1,46 @@
+\newcommand{\labfeaturecount}{87}
+\newcommand{\labfeatures}{\texttt{platforms} (3) & 0--2 & windows, mac, linux \\ \hline
+\texttt{genres} (14) & 3--16 & Action, Adventure, Casual, Early Access, Free to Play, Gore, Indie, Massively Multiplayer, Racing, RPG, Simulation, Sports, Strategy, Violent \\ \hline
+\texttt{categories} (17) & 17--33 & Single-player, Multi-player, Online Multi-Player, Local Multi-Player, Cross-Platform Multiplayer, Co-op, Online Co-op, Local Co-op, Shared/Split Screen, Full controller support, Partial Controller Support, Steam Cloud, Steam Workshop, Steam Leaderboards, Steam Trading Cards, Includes level editor, VR Support \\ \hline
+\texttt{steamspy\_tags} (48) & 34--81 & 2D, Anime, Arcade, Atmospheric, Board Game, Bullet Hell, Card Game, City Builder, Classic, Comedy, Exploration, Fantasy, Female Protagonist, Fighting, First-Person, FPS, Great Soundtrack, Hack and Slash, Hidden Object, Horror, JRPG, Management, Mystery, Open World, Pixel Graphics, Platformer, Point \& Click, Puzzle, Retro, Rogue-like, RTS, Sandbox, Sci-fi, Shoot 'Em Up, Shooter, Space, Stealth, Story Rich, Survival, Tactical, Tower Defense, Turn-Based, Turn-Based Strategy, Visual Novel, VR, Walking Simulator, World War II, Zombies \\ \hline
+Условия (5) & 82--86 & \texttt{english = 1}, \texttt{price = 0}, \texttt{price >= 10}, \texttt{required\_age >= 18}, \texttt{achievements >= 10} \\ \hline}
+\labmeasuredtrue
+\labverifiedtrue
+\newcommand{\labcores}{10}
+\newcommand{\labworkers}{1,2,4,8,16,32,64,80}
+\newcommand{\labrepeats}{1}
+\newcommand{\labcomparison}{500 & $2{,}006$ & $6{,}135$ & $3{,}06$ \\ \hline
+1000 & $2{,}761$ & $8{,}464$ & $3{,}07$ \\ \hline
+1500 & $4{,}496$ & $13{,}739$ & $3{,}06$ \\ \hline
+2000 & $6{,}122$ & $17{,}576$ & $2{,}87$ \\ \hline
+2500 & $8{,}062$ & $21{,}751$ & $2{,}70$ \\ \hline}
+\newcommand{\labcomparisontext}{Отношение $T_1/T_{\mathrm{посл}}$ лежит в диапазоне от $2{,}70$ до $3{,}07$. При всех размерах выборки версия с одним рабочим потоком выполнялась дольше. При $q=1$ все признаки оценивает один поток. Диспетчер при каждом поиске разбиения создаёт этот поток и ждёт его завершения.}
+\newcommand{\labratiorange}{от $2{,}70$ до $3{,}07$}
+\newcommand{\labscalingtext}{Для всех $N$ минимум получен при $q=1$. При $q=80$ в корне дерева на поток приходится в среднем $ 87/80\approx 1{,}09$ признака. В дочерних узлах меньше документов и доступных признаков, но диспетчер запускает те же $q$ потоков при каждом поиске разбиения. При $q>10$ рабочих потоков больше, чем логических ядер. Выигрыш от разделения работы не компенсирует затраты на создание и присоединение потоков.}
+\newcommand{\labcharts}{\begin{figure}[H]
+\centering
+\timechart{500}{1,2,4,8,16,32,64,80}{(1,6.1345) (2,8.588125) (4,12.146459) (8,16.202208) (16,21.422083) (32,38.474375) (64,75.417666) (80,97.868625)}
+\end{figure}
+\begin{figure}[H]
+\centering
+\timechart{1000}{1,2,4,8,16,32,64,80}{(1,8.463958) (2,10.681084) (4,14.489458) (8,28.79475) (16,40.950833) (32,75.078625) (64,149.12975) (80,187.575875)}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\timechart{1500}{1,2,4,8,16,32,64,80}{(1,13.7385) (2,17.2105) (4,23.178583) (8,38.212917) (16,63.252542) (32,121.626125) (64,235.850042) (80,298.519292)}
+\end{figure}
+\begin{figure}[H]
+\centering
+\timechart{2000}{1,2,4,8,16,32,64,80}{(1,17.576125) (2,22.137041) (4,31.345167) (8,47.206083) (16,103.862208) (32,154.933125) (64,299.950375) (80,373.4145)}
+\end{figure}
+\begin{figure}[H]
+\centering
+\timechart{2500}{1,2,4,8,16,32,64,80}{(1,21.751375) (2,24.860083) (4,37.611041) (8,57.608916) (16,99.175417) (32,197.98925) (64,370.962417) (80,452.945958)}
+\end{figure}}
+\newcommand{\labbest}{500 & 1 & $6{,}135$ & $0{,}33$ \\ \hline
+1000 & 1 & $8{,}464$ & $0{,}33$ \\ \hline
+1500 & 1 & $13{,}739$ & $0{,}33$ \\ \hline
+2000 & 1 & $17{,}576$ & $0{,}35$ \\ \hline
+2500 & 1 & $21{,}751$ & $0{,}37$ \\ \hline}
+\newcommand{\labconclusion}{На всех пяти выборках время параллельного обучения было минимальным при $q=1$. Во всех случаях последовательная версия работала быстрее}
