@@ -1,0 +1,23 @@
+\begin{tikzpicture}[
+    node distance=4mm,
+    every node/.append style={font=\small\setstretch{1}},
+    block/.append style={minimum height=8mm},
+    loop start/.append style={minimum height=10mm},
+    loop end/.append style={minimum height=9mm}
+]
+\node[terminator] (start) {Начало};
+\node[result,below=of start] (input) {Список файлов, каталог результатов, число потоков $q$};
+\node[block,below=of input] (gen) {Сформировать $M$ заявок,\newline запустить таймер};
+\node[loop start,below=of gen] (jobs) {Цикл по заявкам $j$\\от 1 до $M$ с шагом 1};
+\node[subroutine,below=of jobs] (read) {Прочитать выборку заявки $j$};
+\node[subroutine,below=of read] (train) {Построить дерево по выборке};
+\node[subroutine,below=of train] (write) {Записать дерево в файл $j$};
+\node[block,below=of write] (save) {Сохранить заявку $j$};
+\node[loop end,below=of save] (jobs-end) {Цикл по заявкам $j$};
+\node[block,below=of jobs-end] (stop) {Остановить таймер};
+\node[result,below=of stop] (return) {Вернуть время серии и обработанные заявки};
+\node[terminator,below=of return] (end) {Конец};
+\foreach \a/\b in {start/input,input/gen,gen/jobs,jobs/read,read/train,train/write,
+                    write/save,save/jobs-end,jobs-end/stop,stop/return,return/end}
+    \draw[flow] (\a.south) -- (\b.north);
+\end{tikzpicture}

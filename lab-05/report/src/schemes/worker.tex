@@ -1,0 +1,26 @@
+\begin{tikzpicture}[
+    node distance=4.5mm,
+    every node/.append style={font=\small\setstretch{1}}
+]
+\node[terminator] (start) {Начало};
+\node[result,below=of start] (input) {Документы $A$, энтропия $H(A)$, диапазон признаков};
+\node[block,below=of input] (init) {Признак $t^*$ не выбран,\newline $g^* \gets -\infty$};
+\node[loop start,below=of init] (features) {Цикл по признакам $t$\\заданного диапазона в порядке возрастания индекса};
+\node[block,below=of features] (count) {Подсчитать число документов каждого класса в обеих ветвях по признаку $t$};
+\node[check,below=of count] (valid) {Обе ветви\\непусты?};
+\node[block,below=of valid] (gain) {Вычислить прирост\newline информации $I(A,t)$};
+\node[check,below=of gain] (better) {$I(A,t)>g^*$?};
+\node[block,below=of better] (update) {Запомнить признак $t^* \gets t$\newline и прирост $g^* \gets I(A,t)$};
+\node[loop end,below=10mm of update] (features-end) {Цикл по признакам $t$};
+\node[result,below=of features-end] (output) {Вернуть признак $t^*$ с наибольшим приростом информации $g^*$ либо \texttt{nil}};
+\node[terminator,below=of output] (end) {Конец};
+\foreach \a/\b in {start/input,input/init,init/features,features/count,count/valid,
+                    gain/better,update/features-end,features-end/output,output/end}
+    \draw[flow] (\a.south) -- (\b.north);
+\draw[flow] (valid.south) -- node[branch,left]{да} (gain.north);
+\draw[flow] (better.south) -- node[branch,left]{да} (update.north);
+\coordinate (bypass) at ([xshift=12mm]update.east);
+\draw[flow] (valid.east) -- node[branch,above]{нет} (valid.east -| bypass)
+    |- ([yshift=5mm]features-end.north);
+\draw[flow] (better.east) -- node[branch,above]{нет} (better.east -| bypass);
+\end{tikzpicture}

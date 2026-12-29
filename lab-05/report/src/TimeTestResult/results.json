@@ -1,0 +1,294 @@
+{
+  "measurements" : [
+    {
+      "count" : 8,
+      "elapsedMS" : 75.239833,
+      "mode" : "sequential",
+      "repetition" : 1,
+      "serviceMS" : [
+        24.347792,
+        46.60875,
+        4.27904
+      ],
+      "size" : 500
+    },
+    {
+      "count" : 8,
+      "elapsedMS" : 53.431292,
+      "mode" : "pipeline",
+      "repetition" : 1,
+      "serviceMS" : [
+        25.6565,
+        49.724334,
+        4.935625
+      ],
+      "size" : 500
+    },
+    {
+      "count" : 8,
+      "elapsedMS" : 38.391375,
+      "mode" : "single",
+      "repetition" : 1,
+      "serviceMS" : [
+        25.285334999999996,
+        8.656042,
+        4.446333000000001
+      ],
+      "size" : 500
+    },
+    {
+      "count" : 8,
+      "elapsedMS" : 152.430459,
+      "mode" : "sequential",
+      "repetition" : 1,
+      "serviceMS" : [
+        50.514247999999995,
+        94.50662399999999,
+        7.401875
+      ],
+      "size" : 1000
+    },
+    {
+      "count" : 8,
+      "elapsedMS" : 114.57,
+      "mode" : "pipeline",
+      "repetition" : 1,
+      "serviceMS" : [
+        52.92771,
+        107.18112599999999,
+        8.145166
+      ],
+      "size" : 1000
+    },
+    {
+      "count" : 8,
+      "elapsedMS" : 80.823833,
+      "mode" : "single",
+      "repetition" : 1,
+      "serviceMS" : [
+        51.709501,
+        21.633247999999995,
+        7.476667999999999
+      ],
+      "size" : 1000
+    },
+    {
+      "count" : 1,
+      "elapsedMS" : 46.656667,
+      "mode" : "sequential",
+      "repetition" : 1,
+      "serviceMS" : [
+        9.220208,
+        35.869459,
+        1.5655
+      ],
+      "size" : 1500
+    },
+    {
+      "count" : 1,
+      "elapsedMS" : 31.745584,
+      "mode" : "pipeline",
+      "repetition" : 1,
+      "serviceMS" : [
+        10.782833,
+        19.258333,
+        1.673667
+      ],
+      "size" : 1500
+    },
+    {
+      "count" : 1,
+      "elapsedMS" : 15.753625,
+      "mode" : "single",
+      "repetition" : 1,
+      "serviceMS" : [
+        9.434792,
+        4.754833,
+        1.563375
+      ],
+      "size" : 1500
+    },
+    {
+      "count" : 4,
+      "elapsedMS" : 121.187584,
+      "mode" : "sequential",
+      "repetition" : 1,
+      "serviceMS" : [
+        37.707667,
+        77.562959,
+        5.9080829999999995
+      ],
+      "size" : 1500
+    },
+    {
+      "count" : 4,
+      "elapsedMS" : 95.478125,
+      "mode" : "pipeline",
+      "repetition" : 1,
+      "serviceMS" : [
+        43.258458,
+        81.109375,
+        6.17825
+      ],
+      "size" : 1500
+    },
+    {
+      "count" : 4,
+      "elapsedMS" : 61.941417,
+      "mode" : "single",
+      "repetition" : 1,
+      "serviceMS" : [
+        38.088708,
+        18.213083,
+        5.637499
+      ],
+      "size" : 1500
+    },
+    {
+      "count" : 8,
+      "elapsedMS" : 243.710666,
+      "mode" : "sequential",
+      "repetition" : 1,
+      "serviceMS" : [
+        78.837417,
+        153.278584,
+        11.587208
+      ],
+      "size" : 1500
+    },
+    {
+      "count" : 8,
+      "elapsedMS" : 176.043875,
+      "mode" : "pipeline",
+      "repetition" : 1,
+      "serviceMS" : [
+        83.936625,
+        163.354627,
+        12.825998999999998
+      ],
+      "size" : 1500
+    },
+    {
+      "count" : 8,
+      "elapsedMS" : 125.664041,
+      "mode" : "single",
+      "repetition" : 1,
+      "serviceMS" : [
+        78.48758099999999,
+        35.86904200000001,
+        11.303374000000002
+      ],
+      "size" : 1500
+    },
+    {
+      "count" : 16,
+      "elapsedMS" : 495.037333,
+      "mode" : "sequential",
+      "repetition" : 1,
+      "serviceMS" : [
+        159.250627,
+        311.849083,
+        23.918375
+      ],
+      "size" : 1500
+    },
+    {
+      "count" : 16,
+      "elapsedMS" : 340.299375,
+      "mode" : "pipeline",
+      "repetition" : 1,
+      "serviceMS" : [
+        164.63641800000002,
+        328.33796,
+        25.680877
+      ],
+      "size" : 1500
+    },
+    {
+      "count" : 16,
+      "elapsedMS" : 265.833209,
+      "mode" : "single",
+      "repetition" : 1,
+      "serviceMS" : [
+        169.288874,
+        73.04345599999999,
+        23.493956999999995
+      ],
+      "size" : 1500
+    },
+    {
+      "count" : 8,
+      "elapsedMS" : 318.6105,
+      "mode" : "sequential",
+      "repetition" : 1,
+      "serviceMS" : [
+        105.896374,
+        197.856583,
+        14.846168999999998
+      ],
+      "size" : 2000
+    },
+    {
+      "count" : 8,
+      "elapsedMS" : 239.929292,
+      "mode" : "pipeline",
+      "repetition" : 1,
+      "serviceMS" : [
+        108.95683299999999,
+        225.211293,
+        15.982208
+      ],
+      "size" : 2000
+    },
+    {
+      "count" : 8,
+      "elapsedMS" : 166.884541,
+      "mode" : "single",
+      "repetition" : 1,
+      "serviceMS" : [
+        104.207374,
+        48.810041,
+        13.86225
+      ],
+      "size" : 2000
+    },
+    {
+      "count" : 8,
+      "elapsedMS" : 395.670125,
+      "mode" : "sequential",
+      "repetition" : 1,
+      "serviceMS" : [
+        126.47000000000001,
+        250.864375,
+        18.322125
+      ],
+      "size" : 2500
+    },
+    {
+      "count" : 8,
+      "elapsedMS" : 281.822583,
+      "mode" : "pipeline",
+      "repetition" : 1,
+      "serviceMS" : [
+        147.681792,
+        263.874039,
+        19.249165000000005
+      ],
+      "size" : 2500
+    },
+    {
+      "count" : 8,
+      "elapsedMS" : 226.178792,
+      "mode" : "single",
+      "repetition" : 1,
+      "serviceMS" : [
+        146.48437500000003,
+        62.270500999999996,
+        17.419585
+      ],
+      "size" : 2500
+    }
+  ],
+  "repeats" : 1,
+  "workers" : 3
+}

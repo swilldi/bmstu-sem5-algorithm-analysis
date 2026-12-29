@@ -1,0 +1,20 @@
+\begin{tikzpicture}[node distance=4.5mm]
+\node[terminator] (start) {Начало};
+\node[result,below=of start] (input) {Список файлов, каталог результатов, $q$};
+\node[block,below=of input] (gen) {Сформировать заявки по списку файлов, создать три очереди и хранилище результатов};
+\node[block,below=of gen] (fill) {Поместить все заявки в $Q_1$, закрыть $Q_1$ для записи};
+\node[block,below=of fill] (timer) {Запустить таймер};
+\node[subroutine,below=of timer] (spawn) {Создать по одному потоку\newline для ОУ1, ОУ2 и ОУ3};
+\node[subroutine,below=of spawn] (wait) {Присоединить все запущенные потоки};
+\node[block,below=of wait] (stop) {Остановить таймер и проверить результат};
+\node[check,below=of stop] (ok) {Есть ошибка?};
+\node[subroutine,below=of ok] (log) {Упорядочить события, отметить перекрытия, вычислить статистики};
+\node[result,below=of log] (out) {Вывести журнал и время};
+\node[terminator,below=10mm of out] (end) {Конец};
+\node[result,anchor=north] (error) at ([xshift=52mm,yshift=-6mm]ok.east) {Сообщить об ошибке};
+\foreach \a/\b in {start/input,input/gen,gen/fill,fill/timer,timer/spawn,spawn/wait,wait/stop,stop/ok,log/out,out/end}
+    \draw[flow] (\a.south) -- (\b.north);
+\draw[flow] (ok.south) -- node[branch,left]{нет} (log.north);
+\draw[flow] (ok.east) -| node[branch,above,pos=0.15]{да} (error.north);
+\draw[flow] (error.south) |- ([yshift=5mm]end.north);
+\end{tikzpicture}

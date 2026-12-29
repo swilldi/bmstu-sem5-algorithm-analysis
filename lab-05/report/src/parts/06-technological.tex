@@ -1,0 +1,80 @@
+\clearpage
+\section{Технологическая часть}
+\subsection{Средства реализации}
+
+Программа написана на Swift~6.4.4~\cite{swift}.
+Через модуль Darwin~\cite{darwin} вызываются функции POSIX Threads для создания нативных потоков \texttt{pthread\_create}~\cite{create} и их присоединения \texttt{pthread\_join}~\cite{join}.
+Каждую очередь защищает один мьютекс \texttt{pthread\_mutex\_t}~\cite{synchronization}.
+Для кодирования и записи файлов используются \texttt{JSONEncoder} и \texttt{Data} из Foundation~\cite{data,json}.
+Реальное время измеряется монотонными часами \texttt{ContinuousClock}~\cite{clock}.
+Тесты написаны с помощью Swift Testing~\cite{testing}.
+
+В структуре \texttt{Job} хранятся номер заявки типа \texttt{Int}, два пути типа \texttt{URL}, интервалы от начала серии \texttt{[Duration]}, выборка \texttt{[Document]}, дерево и возможная ошибка.
+Каждый объект выборки содержит вектор \texttt{[Bool]} и метку класса.
+Рекурсивное перечисление \texttt{DecisionTree} описывает лист с меткой или узел с индексом признака и двумя потомками.
+
+\subsection{Реализация обработки заявок}
+Вспомогательный код приведён в приложении~\hyperref[app:code]{А}.
+В листинге~\ref{lst:seq} внешний цикл перебирает заявки, внутренний~--- этапы в порядке чтения, обучения и записи.
+
+\lstinputlisting[firstline=186,lastline=198,label=lst:seq,caption={Последовательный обход заявок}]{../../code/Algorithms/Pipeline.swift}
+
+\clearpage
+Метод \texttt{take} возвращает \texttt{nil}, только если очередь пуста и закрыта для записи (листинг~\ref{lst:queue}).
+При использовании \texttt{@unchecked Sendable} за безопасность совместного доступа отвечает разработчик класса.
+Метод \texttt{take} вызывает \texttt{sched\_yield} вне критической секции и перед каждой проверкой заново захватывает мьютекс.
+
+\lstinputlisting[firstline=31,lastline=79,emptylines=0,label=lst:queue,
+    basicstyle={\singlespacing\listingfont\fontsize{10pt}{10pt}\selectfont},
+    numberstyle=\normalfont\scriptsize,
+    caption={Очередь с мьютексом и активным ожиданием}]{../../code/Algorithms/Pipeline.swift}
+
+\clearpage
+В зависимости от этапа метод \texttt{process} читает выборку, обучает дерево или записывает результат в файл (листинг~\ref{lst:stage}).
+При нулевом внутреннем параметре \texttt{workers} используется однопоточный алгоритм для контрольного замера.
+В остальных случаях ОУ2 вызывает параллельную версию из лабораторной работы №~4.
+
+\lstinputlisting[firstline=81,lastline=100,label=lst:stage,caption={Операции над заявкой}]{../../code/Algorithms/Pipeline.swift}
+
+Общий цикл ОУ приведён в листинге~\ref{lst:loop}.
+Инструкция \texttt{defer} гарантирует закрытие выхода при завершении метода.
+
+\lstinputlisting[firstline=117,lastline=131,label=lst:loop,caption={Цикл обработки и отметки времени}]{../../code/Algorithms/Pipeline.swift}
+
+\clearpage
+При запуске потока указатель на ОУ передаётся через \texttt{Unmanaged} (листинг~\ref{lst:launch}).
+В случае ошибки диспетчер освобождает удержанную ссылку и ждёт завершения уже созданных потоков (листинг~\ref{lst:dispatch}).
+
+\lstinputlisting[firstline=133,lastline=145,label=lst:launch,caption={Создание нативного потока ОУ}]{../../code/Algorithms/Pipeline.swift}
+\lstinputlisting[firstline=148,lastline=184,label=lst:dispatch,
+    basicstyle={\singlespacing\listingfont\fontsize{9.9pt}{10.5pt}\selectfont},
+    numberstyle=\normalfont\scriptsize,
+    caption={Запуск конвейера и сбор результатов}]{../../code/Algorithms/Pipeline.swift}
+
+\clearpage
+\subsection{Функциональное тестирование}
+
+Сохранены 11 тестов обучения и классификации из лабораторной работы №~4.
+Среди них проверки равных приростов информации, логической операции исключающего «или», отсутствия допустимых разбиений и ошибок во входных данных.
+В таблице~\ref{tab:tests} приведены восемь дополнительных проверок.
+
+\begin{table}[H]
+\caption{Проверки обработки заявок}\label{tab:tests}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{67mm}|>{\raggedright\arraybackslash}X|}
+\hline
+\multicolumn{1}{|c|}{Условие} & \multicolumn{1}{c|}{Ожидаемый результат} \\ \hline
+Файлы $A,B,A$ во всех режимах & Три файла с деревьями.
+В первом и третьем корневой узел проверяет признак 0, во втором находится лист класса 1 \\ \hline
+64 заявки & 384 события, последовательный порядок номеров и отсутствие перекрытий внутри одного ОУ \\ \hline
+Нет заявок & Потоки завершаются, список событий пуст \\ \hline
+Одна заявка & Шесть событий в порядке этапов, в журнале есть статистика \\ \hline
+Признак 2 в первом файле, второй файл корректен & Ошибка чтения первой заявки, для второй сохранено дерево \\ \hline
+Выходной файл существует & Ошибка записи, исходное содержимое сохранено \\ \hline
+Задано $q=0$ через интерфейс запуска & Отказ до запуска потоков \\ \hline
+Ряды $(9,3,6,2)$ и $(8,7,2)$ & Для первого ряда медиана равна 4,5, среднее~--- 5, максимум~--- 9.
+Медиана второго ряда равна 7 \\ \hline
+\end{tabularx}
+\end{table}
+
+Все 19 тестов пройдены.

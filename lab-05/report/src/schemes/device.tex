@@ -1,0 +1,24 @@
+\newcommand{\device}[4]{%
+\begin{tikzpicture}[
+    node distance=4mm,
+    every node/.append style={font=\small\setstretch{1}},
+    block/.append style={minimum height=8mm},
+    loop end/.append style={minimum height=9mm}
+]
+\node[terminator] (start) {Начало работы ОУ#1};
+\node[loop start,below=of start] (jobs) {Цикл по заявкам из $Q_#1$\\Пока извлечение с активным ожиданием возвращает заявку};
+\node[block,below=of jobs] (begin) {Записать время $a_#1$};
+\node[check,below=of begin] (valid) {Заявка без\\ошибок?};
+\node[subroutine,below=5mm of valid] (op) {#2};
+\node[block,below=9mm of op] (finish) {Записать время $b_#1$};
+\node[subroutine,below=of finish] (put) {#3};
+\node[loop end,below=of put] (jobs-end) {Цикл по заявкам из $Q_#1$};
+\node[block,below=of jobs-end] (close) {#4};
+\node[terminator,below=of close] (end) {Конец};
+\foreach \a/\b in {start/jobs,jobs/begin,begin/valid,op/finish,
+                    finish/put,put/jobs-end,jobs-end/close,close/end}
+    \draw[flow] (\a.south) -- (\b.north);
+\draw[flow] (valid.south) -- node[branch,left]{да} (op.north);
+\draw[flow] (valid.east) -- node[branch,above]{нет} ++(23mm,0)
+    |- ([yshift=4.5mm]finish.north);
+\end{tikzpicture}}

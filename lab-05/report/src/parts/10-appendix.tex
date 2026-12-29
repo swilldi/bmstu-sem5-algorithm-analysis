@@ -1,0 +1,45 @@
+\newcommand{\appendixheading}[2]{%
+    \clearpage
+    \phantomsection
+    \addcontentsline{toc}{section}{ПРИЛОЖЕНИЕ~#1 #2}%
+    \section*{ПРИЛОЖЕНИЕ~#1\\{\large #2}}%
+}
+
+\appendixheading{А}{}
+\label{app:code}
+
+\lstinputlisting[lastline=28,
+    caption={Режимы обработки, генератор заявок и результат запуска}]{../../code/Algorithms/Pipeline.swift}
+
+\lstinputlisting[firstline=200,
+    caption={Выбор режима обработки заявок}]{../../code/Algorithms/Pipeline.swift}
+
+\clearpage
+\lstinputlisting[lastline=30,
+    caption={Единицы времени, статистические показатели и тип события}]{../../code/Algorithms/Log.swift}
+
+\lstinputlisting[lastline=17,
+    caption={Структуры для хранения результатов измерений}]{../../code/lab05/Benchmark.swift}
+
+\clearpage
+\lstdefinestyle{appendixCompact}{
+    basicstyle={\singlespacing\listingfont\fontsize{10.5pt}{10.4pt}\selectfont
+        \hyphenpenalty=50\relax\exhyphenpenalty=50\relax},
+    numberstyle=\normalfont\scriptsize}
+\lstinputlisting[firstline=32,lastline=86,style=appendixCompact,
+    caption={Сортировка событий и формирование журнала}]{../../code/Algorithms/Log.swift}
+
+\clearpage
+\lstinputlisting[firstline=88,
+    caption={Форматирование таблиц журнала}]{../../code/Algorithms/Log.swift}
+
+\clearpage
+\lstinputlisting[firstline=19,emptylines=0,style=appendixCompact,
+    caption={Измерение реального времени обработки заявок}]{../../code/lab05/Benchmark.swift}
+
+\appendixheading{Б}{}
+\label{app:charts}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{Б.\arabic{figure}}
+\renewcommand{\theHfigure}{B.\arabic{figure}}
+\labcharts

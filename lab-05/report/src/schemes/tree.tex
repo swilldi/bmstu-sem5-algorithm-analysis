@@ -1,0 +1,20 @@
+\begin{tikzpicture}[node distance=5mm]
+\node[terminator] (start) {Начало};
+\node[result,below=of start] (input) {Документы $A$,\newline признаки узла, $q$};
+\node[check,below=of input] (stop) {Один класс\\или нет признаков?};
+\node[block,below=of stop] (assign) {Разбить список признаков на $q$ диапазонов и запустить $q$ потоков};
+\node[block,below=of assign] (join) {Дождаться всех потоков и выбрать признак с наибольшим приростом информации};
+\node[check,below=of join] (split) {Признак\\найден?};
+\node[result,anchor=north] (leaf) at ([xshift=52mm,yshift=-6mm]split.east) {Вернуть лист с меткой\newline класса большинства};
+\node[block,below=of split] (divide) {Разделить $A$ на две группы и исключить выбранный признак};
+\node[subroutine,below=of divide] (children) {Рекурсивно построить\newline два поддерева};
+\node[result,below=of children] (return) {Вернуть узел с признаком\newline и двумя поддеревьями};
+\node[terminator,below=10mm of return] (end) {Конец};
+\foreach \a/\b in {start/input,input/stop,assign/join,join/split,divide/children,children/return,return/end}
+    \draw[flow] (\a.south) -- (\b.north);
+\draw[flow] (stop.south) -- node[branch,left]{нет} (assign.north);
+\draw[flow] (stop.east) -| node[branch,above,pos=0.15]{да} (leaf.north);
+\draw[flow] (split.east) -- node[branch,above]{нет} (split.east -| leaf.north);
+\draw[flow] (split.south) -- node[branch,left]{да} (divide.north);
+\draw[flow] (leaf.south) |- ([yshift=5mm]end.north);
+\end{tikzpicture}
